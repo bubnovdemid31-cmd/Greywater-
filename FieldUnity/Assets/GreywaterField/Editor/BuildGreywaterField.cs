@@ -11,7 +11,7 @@ namespace Greywater.Editor
     {
         const string Dir = "Assets/GreywaterField/";
         const string Model = Dir + "Field.fbx";
-        static readonly string[] Names = { "GW_Idle", "GW_Walk", "GW_Showcase" };
+        static readonly string[] Names = { "GW_Idle", "GW_Walk", "GW_Showcase", "GW_Fire" };
 
         [MenuItem("Tools/Greywater/Create Field")]
         static void Build()
@@ -32,7 +32,7 @@ namespace Greywater.Editor
                 string key = Names.FirstOrDefault(n => t.name.EndsWith(n) || (t.takeName ?? "").EndsWith(n));
                 if (key == null) continue;
                 t.name = key;
-                t.loopTime = key != "GW_Showcase";
+                t.loopTime = key == "GW_Idle" || key == "GW_Walk";
             }
             importer.clipAnimations = takes;
             importer.SaveAndReimport();
@@ -40,7 +40,7 @@ namespace Greywater.Editor
             var clips = AssetDatabase.LoadAllAssetsAtPath(Model).OfType<AnimationClip>().ToArray();
             var motions = Names.Select(n => clips.FirstOrDefault(c => !c.name.StartsWith("__preview__") && c.name.EndsWith(n))).ToArray();
             if (motions.Any(c => c == null))
-                throw new InvalidOperationException("Expected GW_Idle, GW_Walk and GW_Showcase in " + Model);
+                throw new InvalidOperationException("Expected GW_Idle, GW_Walk, GW_Fire and GW_Showcase in " + Model);
             var normal = (TextureImporter)AssetImporter.GetAtPath(Dir + "GW07_Normal.png");
             normal.textureType = TextureImporterType.NormalMap;
             normal.convertToNormalmap = false;
@@ -50,15 +50,38 @@ namespace Greywater.Editor
             var arms = Surface(folder, "Field", false);
             var prop = Surface(folder, "GW07_BaseColor", true);
 
+            var amber = Pulse(folder, "PulseAmber", new Color(1f, .52f, .09f, 1f));
+            var core = Pulse(folder, "PulseCore", new Color(1f, .97f, .77f, 1f));
             var ctrl = AnimatorController.CreateAnimatorControllerAtPath(folder + "/Field.controller");
             ctrl.AddParameter("Walking", AnimatorControllerParameterType.Bool);
             ctrl.AddParameter("Showcase", AnimatorControllerParameterType.Trigger);
+            ctrl.AddParameter("Fire", AnimatorControllerParameterType.Trigger);
             var sm = ctrl.layers[0].stateMachine;
             var idle = sm.AddState(Names[0], new Vector3(270, 50, 0));
             var walk = sm.AddState(Names[1], new Vector3(550, 50, 0));
             var show = sm.AddState(Names[2], new Vector3(400, 200, 0));
             idle.motion = motions[0]; walk.motion = motions[1]; show.motion = motions[2];
             sm.defaultState = idle;
+            var fire = sm.AddState(Names[3], new Vector3(410, -100, 0));
+            fire.motion = motions[3];
+            foreach (var source in new[] { idle, walk, fire })
+            {
+                var enter = source.AddTransition(fire);
+                enter.hasExitTime = false;
+                enter.hasFixedDuration = true;
+                enter.duration = .025f;
+                enter.canTransitionToSelf = true;
+                enter.AddCondition(AnimatorConditionMode.If, 0, "Fire");
+            }
+            foreach (var target in new[] { idle, walk })
+            {
+                var exit = fire.AddTransition(target);
+                exit.hasExitTime = true;
+                exit.exitTime = .8f;
+                exit.hasFixedDuration = true;
+                exit.duration = .08f;
+                exit.AddCondition(target == walk ? AnimatorConditionMode.If : AnimatorConditionMode.IfNot, 0, "Walking");
+            }
             Connect(idle, show, "Showcase", true);
             Connect(walk, show, "Showcase", true);
             Connect(idle, walk, "Walking", true);
@@ -76,11 +99,14 @@ namespace Greywater.Editor
                 instance.name = "Field";
                 var animator = instance.GetComponent<Animator>() ?? instance.AddComponent<Animator>();
                 animator.applyRootMotion = false;
+                instance.AddComponent<Greywater.FieldFirePreview>();
                 animator.runtimeAnimatorController = ctrl;
                 animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
                 foreach (var rend in instance.GetComponentsInChildren<Renderer>(true))
                 {
-                    rend.sharedMaterial = rend.name == "Gloves" ? arms : prop;
+                    rend.sharedMaterial = rend.name == "Gloves" ? arms :
+                        rend.name == "PulseAmber" ? amber :
+                        rend.name == "PulseCore" ? core : prop;
                     if (rend is SkinnedMeshRenderer skin) skin.updateWhenOffscreen = true;
                     rend.shadowCastingMode = ShadowCastingMode.Off;
                 }
@@ -105,6 +131,21 @@ namespace Greywater.Editor
             link.hasFixedDuration = true;
             link.duration = 0.18f;
             link.AddCondition(positive ? AnimatorConditionMode.If : AnimatorConditionMode.IfNot, 0f, parameter);
+        }
+
+        static Material Pulse(string folder, string id, Color color)
+        {
+            var pipeline = GraphicsSettings.currentRenderPipeline;
+            string shaderName = pipeline == null ? "Unlit/Color" :
+                pipeline.GetType().Name.Contains("HDRenderPipeline") ? "HDRP/Unlit" : "Universal Render Pipeline/Unlit";
+            var shader = Shader.Find(shaderName);
+            if (!shader) throw new InvalidOperationException("Shader missing: " + shaderName);
+            var mat = new Material(shader);
+            string slot = mat.HasProperty("_UnlitColor") ? "_UnlitColor" :
+                mat.HasProperty("_BaseColor") ? "_BaseColor" : "_Color";
+            mat.SetColor(slot, color);
+            AssetDatabase.CreateAsset(mat, folder + "/" + id + ".mat");
+            return mat;
         }
 
         static Material Surface(string folder, string id, bool bump)

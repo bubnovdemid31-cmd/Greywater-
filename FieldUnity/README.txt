@@ -11,7 +11,15 @@ Animator находится на корневом Field. У GW-07 нет сво�
 Иерархия крепления внутри Field
 FPS → Root → Hand.R → GW07_Socket → GW-07 → Magazine
 
+Обновление предыдущего комплекта
+Замени файлы в Assets/GreywaterField, сохранив существующие .meta. Повтори Tools → Greywater → Create Field и поставь в сцену новый префаб из последней папки Generated. Если в сцене уже есть ссылки на прежний Animator, перенеси их на новый Field. Можно оставить прежний объект, если заменить его модель и контроллер и добавить FieldFirePreview.
+
 Проверка в Play Mode
+ЛКМ в окне Game запускает GW_Fire. Клип длится 0,4 с и содержит короткую вспышку. В конце контроллер возвращается к GW_Idle или GW_Walk по значению Walking. Во время осмотра клики игнорируются. Это визуальная анимация без расчёта попаданий, урона и звука.
+Для своего ввода отключи Preview On Left Click у FieldFirePreview и вызывай PlayFire() при событии. Можно также передать триггер напрямую в Animator объекта Field.
+
+fieldAnimator.SetTrigger("Fire");
+
 GW_Idle — начальное состояние, цикл 3 секунды.
 Walking (Bool) — включает и выключает GW_Walk, цикл 1,07 секунды.
 Showcase (Trigger) — запускает осмотр GW_Showcase длительностью 3,2 секунды. После осмотра контроллер возвращается к состоянию ходьбы или покоя.
@@ -20,9 +28,9 @@ Showcase (Trigger) — запускает осмотр GW_Showcase длител�
 fieldAnimator.SetBool("Walking", isMoving);
 fieldAnimator.SetTrigger("Showcase");
 
-Второй вызов выполняй однократно при событии осмотра. Управление и привязка клавиш в комплект не входят.
+Второй вызов выполняй однократно при событии осмотра. Привязку для осмотра и передачу Walking задаёт твой скрипт.
 
 Ручной импорт FBX
-Rig → Generic, Avatar Definition → Create From This Model, Optimize Game Objects выключен. На Field оставь один Animator и отключи Apply Root Motion. Используй клипы из нового FBX. В именах исходных клипов возможен префикс FPS|. Для Idle и Walk включи Loop Time. В материале перчаток используй Field.png, для GW-07 и Magazine — GW07_BaseColor.png и GW07_Normal.png с типом текстуры Normal map.
+Rig → Generic, Avatar Definition → Create From This Model, Optimize Game Objects выключен. На Field оставь один Animator и отключи Apply Root Motion. Используй клипы из нового FBX. В именах исходных клипов возможен префикс FPS|. Включи Loop Time только для Idle и Walk. Для вспышки оставь PulseAmber и PulseCore на FX_Pulse и назначь им оранжевый и светло-жёлтый материалы Unlit. В материале перчаток используй Field.png, для GW-07 и Magazine — GW07_BaseColor.png и GW07_Normal.png с типом текстуры Normal map.
 
 Экспорт проверен обратным импортом в Blender. Команду редактора Unity в этой среде запустить не удалось.
