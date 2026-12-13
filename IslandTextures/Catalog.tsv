@@ -1,0 +1,65 @@
+﻿ID	Группа	Описание	U (м)	V (м)	Повтор
+Meadow	01_Wild	Луговая трава	2.0	2.0	U + V
+Pasture	01_Wild	Трава на поляне	2.51	2.51	U + V
+FrostGrass	01_Wild	Сухая трава	2.0	2.0	U + V
+ThinGrass	01_Wild	Редкая трава	2.0	2.0	U + V
+PineFloor	01_Wild	Лесная подстилка	2.3	2.3	U + V
+LeafFall	01_Wild	Опавшие листья	2.14	2.14	U + V
+Bog	01_Wild	Заболоченная поляна	2	2	U + V
+Loam	01_Wild	Влажный грунт	1.3	1.3	U + V
+Footpath	02_Trails	Протоптанная тропа	3	3	U + V
+HillTrack	02_Trails	Каменистая тропа	2.0	2.0	U + V
+PackedSoil	02_Trails	Утоптанная земля	3.0	3.0	U + V
+Gravel	02_Trails	Гравийная дорога	2.0	2.0	U + V
+TwinRuts	02_Trails	Грунтовая колея	3	3	U + V
+RainMud	02_Trails	Грязь после дождя	2.25	2.25	U + V
+Farmland	02_Trails	Пахотная земля	2.0	2.0	U + V
+WoodChips	02_Trails	Щепа у лесопилки	2.1	2.1	U + V
+Sand	03_Coast	Песок пляжа	2.48	2.48	U + V
+WetSand	03_Coast	Мокрый берег	2.0	2.0	U + V
+Tide	03_Coast	Волнистое песчаное дно	2	2	U + V
+Pebbles	03_Coast	Береговая галька	2.0	2.0	U + V
+Shingle	03_Coast	Песок с камнями	3.0	3.0	U + V
+Silt	03_Coast	Ил озера	2	2	U + V
+Riverbed	03_Coast	Речное дно	2.9	2.9	U + V
+Algae	03_Coast	Камни с водорослями	2	2	U + V
+Bluff	04_Rocks	Скалистый откос	1.83	1.83	U + V
+DarkRock	04_Rocks	Тёмная скала	2.42	2.42	U + V
+Lichen	04_Rocks	Камни с лишайником	2.0	2.0	U + V
+Moss	04_Rocks	Мшистая скала	3.0	3.0	U + V
+Scree	04_Rocks	Каменная осыпь	3.0	3.0	U + V
+Foreshore	04_Rocks	Прибрежная скала	2.0	2.0	U + V
+Quarry	04_Rocks	Щебень карьера	1.81	1.81	U + V
+Highland	04_Rocks	Каменистый луг	3	3	U + V
+Asphalt	05_Roads	Старый асфальт	2.0	2.0	U + V
+Potholes	05_Roads	Разбитая дорога	2.2	2.2	U + V
+Patches	05_Roads	Заплаты битума	3	3	U + V
+WetRoad	05_Roads	Асфальт с лужами	3	3	U + V
+Shoulder	05_Roads	Гравийная обочина	3	3	V
+Dashed	05_Roads	Прерывистая линия	3	3	U + V
+Double	05_Roads	Двойная жёлтая	3	3	U + V
+Crossing	05_Roads	Пешеходный переход	4	4	U + V
+Pavement	06_Streets	Тротуарные плиты	1.8	1.8	U + V
+Pavers	06_Streets	Кирпичная дорожка	2.0	2.0	U + V
+OldTown	06_Streets	Брусчатка центра	2.4	2.4	U + V
+Fracture	06_Streets	Треснувший бетон	2.0	2.0	U + V
+Kerb	06_Streets	Бетонный бордюр	4	1	U + V
+KerbYellow	06_Streets	Жёлтый бордюр	4	1	U + V
+KerbWhite	06_Streets	Бело-серый бордюр	4	1	U + V
+KerbMoss	06_Streets	Замшелый бордюр	4	1	U + V
+Factory	07_Depot	Бетон промзоны	4.5	4.5	U + V
+Parking	07_Depot	Заросшая парковка	2.0	2.0	U + V
+Pier	07_Depot	Доски причала	2.0	2.0	U + V
+Iron	07_Depot	Рифлёный металл	0.5	0.5	U + V
+Brick	07_Depot	Старый кирпич	1.45	1.45	U + V
+Tin	07_Depot	Ржавый профлист	2.0	2.0	U + V
+Loading	07_Depot	Разметка погрузки	4	4	U + V
+Drain	07_Depot	Решётка ливневки	1	1	U + V
+Shoreline	08_Fringes	Кромка прибоя	3	3	U + V
+Bank	08_Fringes	Берег реки	3	3	V
+ForestEdge	08_Fringes	Опушка	3	3	V
+MossWalk	08_Fringes	Заросшая брусчатка	3	3	U + V
+Verge	08_Fringes	Зарастающий асфальт	3	3	V
+Dunes	08_Fringes	Песок с травой	3	3	U + V
+Logging	08_Fringes	Разбитая лесная дорога	3	3	U + V
+MarshRock	08_Fringes	Болотный камень	3	3	U + V
